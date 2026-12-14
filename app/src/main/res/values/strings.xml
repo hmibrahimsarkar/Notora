@@ -1,0 +1,63 @@
+<resources>
+    <string name="app_name">Notora</string>
+    <string name="app_tagline">চিন্তা, পরিকল্পনা ও দৈনন্দিন নোট লেখার সহজ ঠিকানা</string>
+    
+    <!-- Actions & Buttons -->
+    <string name="add_note">নতুন নোট</string>
+    <string name="search_hint">নোট বা লেখা খুঁজুন…</string>
+    <string name="save">সংরক্ষণ করুন</string>
+    <string name="cancel">বাতিল</string>
+    <string name="delete">মুছে ফেলুন</string>
+    <string name="restore">পুনরুদ্ধার করুন</string>
+    <string name="permanent_delete">স্থায়ীভাবে মুছুন</string>
+    <string name="edit">সম্পাদনা</string>
+    <string name="copy">কপি করুন</string>
+    <string name="share">শেয়ার করুন</string>
+    <string name="export_pdf">PDF এক্সপোর্ট</string>
+    <string name="lock">লক করুন</string>
+    <string name="unlock">আনলক করুন</string>
+    <string name="pin">পিন করুন</string>
+    <string name="unpin">আনপিন করুন</string>
+    <string name="hide">লুকান</string>
+    <string name="unhide">প্রকাশ করুন</string>
+
+    <!-- Navigation & Titles -->
+    <string name="title_all_notes">সকল নোট</string>
+    <string name="title_trash">ট্র্যাশ (মুছে ফেলা নোট)</string>
+    <string name="title_hidden_notes">গোপন নোট</string>
+    <string name="title_group_manager">ক্যাটাগরি ও ফোল্ডার</string>
+    <string name="title_backup_restore">ব্যাকআপ ও রিস্টোর</string>
+
+    <!-- Dialogs & Prompts -->
+    <string name="enter_password">পাসওয়ার্ড দিন</string>
+    <string name="set_password">নতুন পাসওয়ার্ড সেট করুন</string>
+    <string name="confirm_password">পাসওয়ার্ড নিশ্চিত করুন</string>
+    <string name="password_incorrect">ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।</string>
+    <string name="password_set_success">পাসওয়ার্ড সফলভাবে সেভ হয়েছে।</string>
+    <string name="group_name">গ্রুপের নাম</string>
+    <string name="add_group">নতুন গ্রুপ তৈরি করুন</string>
+    <string name="select_group">গ্রুপ সিলেক্ট করুন</string>
+
+    <!-- Stats -->
+    <string name="note_count_format">মোট নোট: %dটি</string>
+    <string name="empty_notes">কোনো নোট পাওয়া যায়নি</string>
+    <string name="empty_trash">ট্র্যাশ খালি</string>
+    <string name="empty_hidden">কোনো গোপন নোট নেই</string>
+
+    <!-- Fonts & Styling -->
+    <string name="select_font">বাংলা ফন্ট নির্বাচন করুন</string>
+    <string name="select_color">রং নির্বাচন করুন</string>
+    <string name="font_default">ডিফল্ট ফন্ট</string>
+    <string name="font_basanti">বাসন্তী ইউনিকোড</string>
+    <string name="font_mohinee">মোহিনী ইউনিকোড</string>
+    <string name="font_atma">আত্মা মিডিয়াম</string>
+    <string name="font_kalpana">কল্পনা ইউনিকোড</string>
+    <string name="font_ruposi">রূপসী বাংলা বোল্ড</string>
+    <string name="font_alinur">আলিনুর চিত্রাবলী</string>
+    <string name="font_mahfuz">মাহফুজ ফন্ট</string>
+
+    <!-- Theme -->
+    <string name="theme_toggle">থিম পরিবর্তন</string>
+    <string name="light_mode">লাইট মোড</string>
+    <string name="dark_mode">ডার্ক মোড</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Notora",
+  "description": "সহজ, দ্রুত ও আধুনিক নোট লেখার সম্পূর্ণ অফলাইন অ্যান্ড্রয়েড অ্যাপ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

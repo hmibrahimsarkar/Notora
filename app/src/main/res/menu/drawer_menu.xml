@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/drawer_all_notes"
+            android:icon="@drawable/ic_font"
+            android:title="সকল নোট" />
+        <item
+            android:id="@+id/drawer_groups"
+            android:icon="@drawable/ic_folder"
+            android:title="ক্যাটাগরি ও ফোল্ডার" />
+        <item
+            android:id="@+id/drawer_hidden"
+            android:icon="@drawable/ic_hidden"
+            android:title="গোপন নোট (Hidden)" />
+        <item
+            android:id="@+id/drawer_trash"
+            android:icon="@drawable/ic_trash"
+            android:title="ট্র্যাশ বিন (Trash)" />
+    </group>
+
+    <item android:title="সেটিংস ও নিয়ন্ত্রণ">
+        <menu>
+            <item
+                android:id="@+id/drawer_theme"
+                android:icon="@drawable/ic_theme"
+                android:title="নাইট / ডে মোড" />
+            <item
+                android:id="@+id/drawer_backup"
+                android:icon="@drawable/ic_copy"
+                android:title="ডাটা ব্যাকআপ ও রিস্টোর" />
+            <item
+                android:id="@+id/drawer_update"
+                android:icon="@drawable/ic_update"
+                android:title="নতুন আপডেট পরীক্ষা করুন" />
+        </menu>
+    </item>
+
+    <item android:title="তথ্য ও সহায়তা">
+        <menu>
+            <item
+                android:id="@+id/drawer_about"
+                android:icon="@drawable/ic_info"
+                android:title="অ্যাপ সম্পর্কে" />
+            <item
+                android:id="@+id/drawer_faq"
+                android:icon="@drawable/ic_help"
+                android:title="সহায়তা ও প্রশ্নোত্তর" />
+            <item
+                android:id="@+id/drawer_privacy"
+                android:icon="@drawable/ic_privacy"
+                android:title="প্রাইভেসি পলিসি" />
+            <item
+                android:id="@+id/drawer_terms"
+                android:icon="@drawable/ic_terms"
+                android:title="ব্যবহারের শর্তাবলী" />
+        </menu>
+    </item>
+</menu>

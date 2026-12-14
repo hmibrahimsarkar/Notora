@@ -1,0 +1,131 @@
+name: Build and Release Android APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release Tag (e.g. v1.0.1)'
+        required: true
+        default: 'v1.0.1'
+      release_title:
+        description: 'Release Title'
+        required: false
+        default: 'Notora নতুন সংস্করণ'
+      release_notes:
+        description: 'Release Notes / Changelog'
+        required: false
+        default: 'নতুন আপডেট ও উন্নত পারফরম্যান্স।'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build & Publish Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Make Gradlew Executable
+        run: chmod +x gradlew
+
+      - name: Setup Keystores & Environment
+        run: |
+          # 1. Restore or generate debug.keystore for debugConfig
+          if [ -f "debug.keystore.base64" ]; then
+            echo "Restoring debug.keystore from debug.keystore.base64..."
+            base64 -d debug.keystore.base64 > debug.keystore
+          elif [ ! -f "debug.keystore" ]; then
+            echo "Generating fallback debug.keystore..."
+            keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+          # 2. Setup release keystore (my-upload-key.jks)
+          if [ -n "${{ secrets.SIGNING_KEY }}" ]; then
+            echo "Using repository secret SIGNING_KEY..."
+            echo "${{ secrets.SIGNING_KEY }}" | base64 -d > my-upload-key.jks
+            echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> $GITHUB_ENV
+            echo "STORE_PASSWORD=${{ secrets.KEY_STORE_PASSWORD || 'android' }}" >> $GITHUB_ENV
+            echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD || 'android' }}" >> $GITHUB_ENV
+          else
+            echo "Generating automated release signing key..."
+            keytool -genkey -v -keystore my-upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass android -keypass android -dname "CN=Notora, OU=App, O=Notora, L=Dhaka, S=Dhaka, C=BD"
+            echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/my-upload-key.jks" >> $GITHUB_ENV
+            echo "STORE_PASSWORD=android" >> $GITHUB_ENV
+            echo "KEY_PASSWORD=android" >> $GITHUB_ENV
+          fi
+
+          # 3. Ensure fallback google-services.json exists
+          if [ ! -f "app/google-services.json" ]; then
+            echo "Creating dummy google-services.json..."
+            cat << 'EOF' > app/google-services.json
+          {
+            "project_info": {
+              "project_number": "1234567890",
+              "project_id": "notora-notes",
+              "storage_bucket": "notora-notes.appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:1234567890:android:abcdef",
+                  "android_client_info": {
+                    "package_name": "com.aistudio.kavyalok.notes"
+                  }
+                },
+                "oauth_client": [],
+                "api_key": [{ "current_key": "dummy_api_key" }],
+                "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          fi
+
+      - name: Build Android APK
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Prepare Release Artifacts
+        id: prepare_artifacts
+        run: |
+          TAG="${{ github.event.inputs.tag_name || github.ref_name }}"
+          TAG_CLEAN=$(echo "$TAG" | tr -d 'v')
+          mkdir -p release-artifacts
+          
+          if [ -f "app/build/outputs/apk/release/app-release.apk" ]; then
+            cp "app/build/outputs/apk/release/app-release.apk" "release-artifacts/Notora-v${TAG_CLEAN}.apk"
+            echo "Found release APK, copied to release-artifacts/Notora-v${TAG_CLEAN}.apk"
+          fi
+
+      - name: Create GitHub Release & Upload APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
+          name: ${{ github.event.inputs.release_title || github.ref_name }}
+          body: |
+            ${{ github.event.inputs.release_notes || 'Notora নতুন রিলিজ ও পারফরম্যান্স আপডেট।' }}
+            
+            ### 📱 ডাউনলোড ও ইনস্টলেশন
+            নিচের **Assets** সেকশন থেকে সরাসরি `Notora-v*.apk` ফাইলটি ডাউনলোড করে আপনার অ্যান্ড্রয়েড ডিভাইসে ইনস্টল করুন।
+          files: |
+            release-artifacts/*.apk
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

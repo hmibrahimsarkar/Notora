@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/notesListFragment">
+
+    <fragment
+        android:id="@+id/notesListFragment"
+        android:name="com.example.ui.notes.NotesListFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_notes_list">
+        <action
+            android:id="@+id/action_notesList_to_trash"
+            app:destination="@id/trashFragment" />
+        <action
+            android:id="@+id/action_notesList_to_hidden"
+            app:destination="@id/hiddenNotesFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/trashFragment"
+        android:name="com.example.ui.trash.TrashFragment"
+        android:label="@string/title_trash"
+        tools:layout="@layout/fragment_trash" />
+
+    <fragment
+        android:id="@+id/hiddenNotesFragment"
+        android:name="com.example.ui.hidden.HiddenNotesFragment"
+        android:label="@string/title_hidden_notes"
+        tools:layout="@layout/fragment_hidden_notes" />
+
+</navigation>

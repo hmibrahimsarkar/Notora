@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#5B1229</color>
+    <color name="primary_dark">#2C0814</color>
+    <color name="primary_light">#8C2344</color>
+    <color name="accent">#F4C842</color>
+    <color name="accent_light">#3B3217</color>
+
+    <color name="black">#FFFFFFFF</color>
+    <color name="white">#FF191720</color>
+
+    <color name="bg_light">#121118</color>
+    <color name="bg_dark">#0E0D12</color>
+    <color name="card_dark">#1C1A24</color>
+    <color name="card_stroke_light">#342F42</color>
+    <color name="text_primary_light">#F5F3F8</color>
+    <color name="text_secondary_light">#A8A2B5</color>
+    <color name="text_primary_dark">#F5F3F8</color>
+    <color name="text_secondary_dark">#A8A2B5</color>
+
+    <!-- Note Colors in Night Mode -->
+    <color name="note_color_cream">#1E1B28</color>
+    <color name="note_color_rose">#281A22</color>
+    <color name="note_color_mint">#182620</color>
+    <color name="note_color_lavender">#221A2E</color>
+    <color name="note_color_gold">#2A2419</color>
+    <color name="note_color_sky">#18232C</color>
+
+    <color name="chip_selected">#F4C842</color>
+    <color name="chip_unselected">#2B2738</color>
+
+    <!-- Amber Accent for Note Editor & App theme -->
+    <color name="amber_accent">#F4C842</color>
+    <color name="amber_accent_dark">#D4A017</color>
+    <color name="amber_accent_light">#2C2514</color>
+    <color name="editor_topbar_bg">#5B1229</color>
+    <color name="editor_divider">#2E2A3B</color>
+    <color name="editor_date_bg">#1A1822</color>
+
+    <!-- Glassmorphism Theme Colors in Night Mode -->
+    <color name="glass_white">#F21F1C2A</color>
+    <color name="glass_white_translucent">#D9231F30</color>
+    <color name="glass_stroke_light">#40F4C842</color>
+    <color name="glass_stroke_accent">#80F4C842</color>
+    <color name="glass_stroke_primary">#608C2344</color>
+    <color name="glass_drawer_bg">#FA1A1822</color>
+    <color name="glass_header_bg">#F25B1229</color>
+    <color name="glass_card_cream">#F71E1B28</color>
+    <color name="icon_tint_default">#E2DDF0</color>
+    <color name="paper_bg_default">#1A1822</color>
+</resources>
